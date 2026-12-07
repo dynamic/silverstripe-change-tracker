@@ -5,6 +5,7 @@ namespace Dynamic\ChangeTracker\Extension;
 use SilverStripe\CMS\Model\SiteTree;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
+use SilverStripe\ORM\DataObject;
 use Dynamic\ChangeTracker\Service\AffectedPagesService;
 use Dynamic\ChangeTracker\Service\LiveLastEditedPropagator;
 use WeakMap;
@@ -118,15 +119,20 @@ class DataChangeRecordExtension extends Extension
     }
 
     /**
-     * @return null|string
+     * The singular name of the class of the changed record. A change record can outlive that class: when the class
+     * has been renamed or removed, the stored class name is returned as it is. The polymorphic relation is not
+     * resolved for it, because that throws a TypeError for a name that is no DataObject class.
+     *
+     * @return string|null
      */
     public function getRecordClassSingularName(): ?string
     {
-        $record = $this->getOwner()->ChangeRecord();
-        if ($record) {
-            return $record->singular_name();
+        $class = (string) $this->getOwner()->ChangeRecordClass;
+        if ($class === '' || !class_exists($class) || !is_a($class, DataObject::class, true)) {
+            return $class === '' ? null : $class;
         }
-        return null;
+
+        return singleton($class)->singular_name();
     }
 
     /**

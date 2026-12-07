@@ -4,6 +4,14 @@ All notable changes to this module are listed here. The module follows [Semantic
 
 Line `1` supports Silverstripe CMS 5, line `2` Silverstripe CMS 6. Class names are the same on both lines.
 
+## 1.0.1 (2026-12-07)
+
+### Fixed
+
+- The Record Type column of the Data Changes admin no longer throws a `TypeError` for a change record whose class has
+  been renamed or removed since the change was recorded. `getRecordClassSingularName()` returns the stored class
+  name for such a record and does not resolve the polymorphic relation.
+
 ## 1.0.0 (2026-11-17)
 
 First release of `dynamic/silverstripe-change-tracker`. It continues
