@@ -4,6 +4,13 @@ All notable changes to this module are listed here. The module follows [Semantic
 
 Line `1` supports Silverstripe CMS 5, line `2` Silverstripe CMS 6. Class names are the same on both lines.
 
+## 2.0.1 (2026-12-07)
+
+### Fixed
+
+- The fix of `1.0.1` on line `2`: the Record Type column of the Data Changes admin no longer throws a `TypeError` for
+  a change record whose class has been renamed or removed since the change was recorded.
+
 ## 2.0.0 (2026-11-17)
 
 Line `2` for Silverstripe CMS 6. Class names, table names and configuration are the same as line `1`, so a site moves
@@ -51,6 +58,14 @@ by changing the constraint from `^1.0` to `^2.0`. The characterization goldens a
 
 - The tables, the class names, the Injector configuration, and the build migration in `_config/legacy.yml`, which
   carries the `DbBuild` key that Silverstripe 6 reads.
+
+## 1.0.1 (2026-12-07)
+
+### Fixed
+
+- The Record Type column of the Data Changes admin no longer throws a `TypeError` for a change record whose class has
+  been renamed or removed since the change was recorded. `getRecordClassSingularName()` returns the stored class
+  name for such a record and does not resolve the polymorphic relation.
 
 ## 1.0.0 (2026-11-17)
 
